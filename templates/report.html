@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Raise a request · CitySignal{% endblock %}{% block content %}
+<div class="form-wrap"><p class="eyebrow">MAKE YOUR COMMUNITY HEARD</p><h1>Raise a request</h1><p class="muted">Describe a real-world issue or community need. Do not include children's names, faces, phone numbers or exact home addresses.</p>
+<form method="post" enctype="multipart/form-data" class="form">
+<label>Request title<input name="title" maxlength="180" required placeholder="e.g. Drainage blockage near community park"></label>
+<label>Category<select name="category" required>{% for c in categories %}<option>{{c}}</option>{% endfor %}</select></label>
+<label>What is happening?<textarea name="description" rows="5" required placeholder="Explain the issue, who it affects in general terms, and what help is needed."></textarea></label>
+<label>Locality / broad area<input name="locality" maxlength="120" required placeholder="e.g. Akota, Vadodara"></label>
+<label>Evidence photograph (optional)<input type="file" name="image" accept=".jpg,.jpeg,.png,.webp"><small>Maximum 8 MB. Avoid faces, identity documents, vehicle number plates and identifiable children.</small></label>
+<label class="check"><input type="checkbox" required> I have permission to submit this information and understand it will be reviewed before public display.</label>
+<button class="button">Submit for review</button></form></div>{% endblock %}
